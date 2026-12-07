@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบฝึกทำข้อสอบเฉพาะทางพยาบาลโรคไตและไตเทียม 2568</title>
+  <!-- Load Theme Immediately Before Paint to Prevent White Flash -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('renal_exam_theme_v1') || 'light';
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Prompt & Sarabun -->
@@ -15,6 +24,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -30,6 +40,11 @@
       font-family: 'Sarabun', sans-serif;
       background-color: #f8fafc;
       color: #1e293b;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html.dark body {
+      background-color: #0b1120;
+      color: #f1f5f9;
     }
     h1, h2, h3, h4, .font-heading {
       font-family: 'Prompt', sans-serif;
@@ -42,9 +57,15 @@
       background: #f1f5f9;
       border-radius: 9999px;
     }
+    html.dark ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #475569;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
@@ -63,18 +84,209 @@
     .animate-shake {
       animation: shakeError 0.42s cubic-bezier(.36,.07,.19,.97) both;
     }
+
+    /* ==================== GLOBAL DARK MODE OVERRIDES ==================== */
+    html.dark #main-app-header,
+    html.dark #main-app-footer {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+    }
+    html.dark #cloud-sync-badge {
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark .bg-white {
+      background-color: #111827 !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-50\/60 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-950,
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f1f5f9 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #334155 !important;
+    }
+
+    /* Colored Badges & Soft Surfaces in Dark Mode */
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-50\/70,
+    html.dark .bg-sky-50\/80,
+    html.dark .bg-sky-50\/90 {
+      background-color: rgba(14, 165, 233, 0.14) !important;
+    }
+    html.dark .peer:checked ~ .peer-checked\:bg-sky-50\/70 {
+      background-color: rgba(2, 132, 199, 0.22) !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35) !important;
+    }
+    html.dark .peer:checked ~ .peer-checked\:bg-rose-50\/70 {
+      background-color: rgba(225, 29, 72, 0.22) !important;
+      border-color: #fb7185 !important;
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35) !important;
+    }
+    html.dark .peer:not(:checked) ~ div {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    html.dark .peer:not(:checked) ~ div:hover {
+      background-color: #1e293b !important;
+      border-color: #475569 !important;
+    }
+    html.dark .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.22) !important;
+    }
+    html.dark .border-sky-200,
+    html.dark .border-sky-300 {
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    html.dark .text-sky-600,
+    html.dark .text-sky-700,
+    html.dark .text-sky-800,
+    html.dark .text-sky-900,
+    html.dark .text-sky-950 {
+      color: #7dd3fc !important;
+    }
+
+    html.dark .bg-teal-50 {
+      background-color: rgba(20, 184, 166, 0.14) !important;
+    }
+    html.dark .bg-teal-100 {
+      background-color: rgba(20, 184, 166, 0.22) !important;
+    }
+    html.dark .border-teal-200 {
+      border-color: rgba(45, 212, 191, 0.35) !important;
+    }
+    html.dark .text-teal-600,
+    html.dark .text-teal-700,
+    html.dark .text-teal-800,
+    html.dark .text-teal-900 {
+      color: #5eead4 !important;
+    }
+
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/90 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.24) !important;
+    }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 {
+      border-color: rgba(52, 211, 153, 0.4) !important;
+    }
+    html.dark .text-emerald-600,
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-950 {
+      color: #6ee7b7 !important;
+    }
+
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-50\/20,
+    html.dark .bg-rose-50\/40,
+    html.dark .bg-rose-50\/70,
+    html.dark .bg-rose-50\/90 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+    }
+    html.dark .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+    html.dark .border-rose-100,
+    html.dark .border-rose-200,
+    html.dark .border-rose-300 {
+      border-color: rgba(251, 113, 133, 0.4) !important;
+    }
+    html.dark .text-rose-600,
+    html.dark .text-rose-700,
+    html.dark .text-rose-800,
+    html.dark .text-rose-900,
+    html.dark .text-rose-950 {
+      color: #fda4af !important;
+    }
+
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/80,
+    html.dark .bg-amber-50\/90 {
+      background-color: rgba(245, 158, 11, 0.15) !important;
+    }
+    html.dark .bg-amber-100,
+    html.dark .bg-amber-200 {
+      background-color: rgba(245, 158, 11, 0.25) !important;
+    }
+    html.dark .border-amber-200,
+    html.dark .border-amber-300,
+    html.dark .border-amber-400 {
+      border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700,
+    html.dark .text-amber-800,
+    html.dark .text-amber-900,
+    html.dark .text-amber-950 {
+      color: #fcd34d !important;
+    }
+
+    html.dark .bg-purple-100 {
+      background-color: rgba(168, 85, 247, 0.24) !important;
+    }
+    html.dark .text-purple-700,
+    html.dark .text-purple-800 {
+      color: #d8b4fe !important;
+    }
+
+    html.dark #home-mistake-banner {
+      background: linear-gradient(to right, rgba(244, 63, 94, 0.14), rgba(245, 158, 11, 0.14)) !important;
+    }
+
+    /* Form Inputs in Dark Mode */
+    html.dark input[type="text"],
+    html.dark input[type="password"] {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
 
-  <!-- Cloud Firestore Sync Status Badge -->
-  <div id="cloud-sync-badge" class="fixed bottom-3 right-3 z-40 hidden items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold shadow-md border bg-white/95 text-slate-700 border-slate-200">
+  <!-- Local Storage Status Badge -->
+  <div id="cloud-sync-badge" class="fixed bottom-3 right-3 z-40 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold shadow-md border bg-white/95 text-slate-700 border-slate-200">
     <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-    <span id="cloud-sync-text">Firestore พร้อมใช้งาน</span>
+    <span id="cloud-sync-text">บันทึกข้อมูลอัตโนมัติพร้อมใช้งาน</span>
   </div>
 
   <!-- Top Navigation Bar -->
-  <header id="main-app-header" class="hidden bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <header id="main-app-header" class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 cursor-pointer" onclick="confirmGoHome()">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
@@ -82,13 +294,19 @@
         </div>
         <div>
           <h1 class="font-heading font-bold text-base sm:text-lg text-slate-800 leading-tight">
-            Renal Nursing Exam <span class="text-sky-600">2568</span>
+            รวมข้อสอบพยาบาลไตเทียม
           </h1>
           <p class="text-xs text-slate-500 hidden lg:block">ระบบฝึกทำข้อสอบเฉพาะทางพยาบาลโรคไตและไตเทียม (220 ข้อ)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Dark / Light Mode Toggle Button -->
+        <button id="btn-theme-toggle" onclick="toggleTheme()" title="สลับโหมดมืด / โหมดสว่าง" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i id="theme-toggle-icon" class="fa-solid fa-moon text-indigo-500"></i>
+          <span id="theme-toggle-label" class="hidden xl:inline">โหมดมืด</span>
+        </button>
+
         <button id="btn-formula-header" onclick="openFormulaModal()" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition flex items-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-book-medical"></i>
           <span class="hidden md:inline">โพยสูตร & Lab</span>
@@ -115,7 +333,7 @@
             👩‍⚕️
           </div>
           <span id="header-profile-name" class="font-heading font-semibold text-xs sm:text-sm text-slate-800 max-w-[85px] sm:max-w-[120px] truncate">
-            ผู้ใช้งาน
+            ผู้ติวหลัก
           </span>
           <i class="fa-solid fa-repeat text-[11px] text-slate-400"></i>
         </div>
@@ -124,15 +342,15 @@
   </header>
 
   <!-- ==================== 0. STREAMING-STYLE PROFILE GATE SCREEN ==================== -->
-  <section id="screen-profiles" class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white px-4 py-8 sm:py-12">
+  <section id="screen-profiles" class="hidden min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white px-4 py-8 sm:py-12">
     <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 text-white flex items-center justify-center shadow-lg">
           <i class="fa-solid fa-kit-medical text-lg"></i>
         </div>
         <div>
-          <span class="font-heading font-bold text-lg tracking-tight text-white">Renal Nursing Exam <span class="text-sky-400">2568</span></span>
-          <p class="text-xs text-slate-400">คลังข้อสอบเฉพาะทางพยาบาลโรคไตและไตเทียม (220 ข้อ) • Cloud Firestore Sync</p>
+          <span class="font-heading font-bold text-lg tracking-tight text-white">รวมข้อสอบพยาบาลไตเทียม</span>
+          <p class="text-xs text-slate-400">คลังข้อสอบเฉพาะทางพยาบาลโรคไตและไตเทียม (220 ข้อ) • Profile System</p>
         </div>
       </div>
 
@@ -148,7 +366,7 @@
           ใครกำลังเข้าฝึกทำข้อสอบ?
         </h2>
         <p id="profile-gate-subheading" class="text-sm sm:text-base text-slate-300">
-          เลือกโปรไฟล์ของคุณเพื่อซิงก์ประวัติคะแนน จุดอ่อนรายหมวด และคลังข้อที่เคยผิดข้ามอุปกรณ์ผ่าน Firebase
+          เลือกโปรไฟล์ของคุณเพื่อแยกบันทึกประวัติคะแนน จุดอ่อนรายหมวด และคลังข้อที่เคยผิด
         </p>
       </div>
 
@@ -162,12 +380,12 @@
     </div>
 
     <div class="max-w-5xl w-full mx-auto text-center text-xs text-slate-400 space-y-1">
-      <p><i class="fa-solid fa-cloud-arrow-up text-teal-400 mr-1"></i> ข้อมูลโปรไฟล์ คะแนน และคลังข้อผิดซิงก์ขึ้น Cloud Firestore (kittipong01-5a820) อัตโนมัติและสำรองไว้ในเครื่อง</p>
+      <p><i class="fa-solid fa-database text-teal-400 mr-1"></i> ข้อมูลโปรไฟล์ คะแนน และคลังข้อผิดถูกบันทึกแยกตามโปรไฟล์ผู้ใช้งาน</p>
     </div>
   </section>
 
   <!-- Main Content Container -->
-  <main id="main-app-container" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <main id="main-app-container" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ==================== 1. HOME / EXAM SELECTION SCREEN ==================== -->
     <section id="screen-home" class="space-y-6">
@@ -695,9 +913,9 @@
 
   </main>
 
-  <footer id="main-app-footer" class="hidden bg-white border-t border-slate-200 py-5 mt-12">
+  <footer id="main-app-footer" class="bg-white border-t border-slate-200 py-5 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-500">
-      <p>คลังข้อสอบฝึกซ้อมการพยาบาลเฉพาะทางสาขาการพยาบาลผู้ป่วยโรคไตและไตเทียม • รวม 3 ชุด (220 ข้อ) • Cloud Firestore Sync</p>
+      <p>คลังข้อสอบฝึกซ้อมการพยาบาลเฉพาะทางสาขาการพยาบาลผู้ป่วยโรคไตและไตเทียม • รวม 3 ชุด (220 ข้อ)</p>
     </div>
   </footer>
 
@@ -982,184 +1200,98 @@
     </div>
   </div>
 
-  <!-- ==================== FIREBASE CLOUD FIRESTORE INTEGRATION ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      getDoc,
-      getDocs,
-      deleteDoc,
-      query,
-      where
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDrcUazSlda_YogjSIKT5jlT0xCHBdDio0",
-      authDomain: "kittipong01-5a820.firebaseapp.com",
-      projectId: "kittipong01-5a820",
-      storageBucket: "kittipong01-5a820.firebasestorage.app",
-      messagingSenderId: "629401729674",
-      appId: "1:629401729674:web:2b906082086121cd9d8b73"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    function setCloudBadge(status, text) {
-      const badge = document.getElementById('cloud-sync-badge');
-      const dot = document.getElementById('cloud-sync-dot');
-      const label = document.getElementById('cloud-sync-text');
-      if (!badge || !dot || !label) return;
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
-      label.textContent = text;
-      if (status === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
-      } else if (status === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-      }
-    }
-
-    window.cloudSync = {
-      async syncProfiles() {
-        try {
-          setCloudBadge('syncing', 'กำลังซิงก์โปรไฟล์...');
-          const snap = await getDocs(collection(db, 'renal_profiles'));
-          const cloudProfiles = [];
-          snap.forEach(d => cloudProfiles.push(d.data()));
-
-          const localProfiles = window.getLocalProfiles ? window.getLocalProfiles() : [];
-          const mergedMap = new Map();
-
-          cloudProfiles.forEach(p => {
-            if (p && p.id) mergedMap.set(p.id, p);
-          });
-          localProfiles.forEach(p => {
-            if (p && p.id && !mergedMap.has(p.id)) {
-              mergedMap.set(p.id, p);
-            }
-          });
-
-          const mergedList = Array.from(mergedMap.values());
-          if (mergedList.length > 0 && window.applyCloudProfiles) {
-            window.applyCloudProfiles(mergedList);
-          }
-
-          for (const p of mergedList) {
-            await setDoc(doc(db, 'renal_profiles', p.id), p, { merge: true });
-          }
-
-          setCloudBadge('ok', 'ซิงก์ Firestore แล้ว');
-        } catch (err) {
-          console.warn('Firestore syncProfiles fallback:', err);
-          setCloudBadge('error', 'ออฟไลน์ (ใช้ข้อมูลในเครื่อง)');
-        }
-      },
-
-      async saveProfile(profile) {
-        try {
-          setCloudBadge('syncing', 'กำลังบันทึกโปรไฟล์...');
-          await setDoc(doc(db, 'renal_profiles', profile.id), profile, { merge: true });
-          setCloudBadge('ok', 'บันทึกโปรไฟล์บน Cloud แล้ว');
-        } catch (err) {
-          console.warn('Firestore saveProfile error:', err);
-          setCloudBadge('error', 'บันทึกในเครื่องแล้ว');
-        }
-      },
-
-      async deleteProfile(profileId) {
-        try {
-          setCloudBadge('syncing', 'กำลังลบโปรไฟล์...');
-          await deleteDoc(doc(db, 'renal_profiles', profileId));
-          setCloudBadge('ok', 'ซิงก์ Firestore แล้ว');
-        } catch (err) {
-          console.warn('Firestore deleteProfile error:', err);
-        }
-      },
-
-      async saveExamHistory(profileId, record) {
-        try {
-          setCloudBadge('syncing', 'กำลังบันทึกผลสอบ...');
-          const docId = `${profileId}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-          await setDoc(doc(db, 'renal_exam_history', docId), {
-            profileId,
-            ...record,
-            createdAt: Date.now()
-          });
-          setCloudBadge('ok', 'บันทึกผลสอบขึ้น Firestore แล้ว');
-        } catch (err) {
-          console.warn('Firestore saveExamHistory error:', err);
-          setCloudBadge('error', 'บันทึกผลสอบในเครื่องแล้ว');
-        }
-      },
-
-      async loadExamHistory(profileId) {
-        try {
-          const q = query(collection(db, 'renal_exam_history'), where('profileId', '==', profileId));
-          const snap = await getDocs(q);
-          const list = [];
-          snap.forEach(d => list.push(d.data()));
-          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          return list;
-        } catch (err) {
-          console.warn('Firestore loadExamHistory error:', err);
-          return null;
-        }
-      },
-
-      async clearExamHistory(profileId) {
-        try {
-          const q = query(collection(db, 'renal_exam_history'), where('profileId', '==', profileId));
-          const snap = await getDocs(q);
-          for (const d of snap.docs) {
-            await deleteDoc(d.ref);
-          }
-        } catch (err) {
-          console.warn('Firestore clearExamHistory error:', err);
-        }
-      },
-
-      async saveMistakeBank(profileId, bankArray) {
-        try {
-          setCloudBadge('syncing', 'กำลังซิงก์คลังข้อผิด...');
-          await setDoc(doc(db, 'renal_mistake_banks', profileId), {
-            profileId,
-            items: bankArray,
-            updatedAt: Date.now()
-          });
-          setCloudBadge('ok', 'ซิงก์คลังข้อผิดแล้ว');
-        } catch (err) {
-          console.warn('Firestore saveMistakeBank error:', err);
-        }
-      },
-
-      async loadMistakeBank(profileId) {
-        try {
-          const snap = await getDoc(doc(db, 'renal_mistake_banks', profileId));
-          if (snap.exists() && Array.isArray(snap.data().items)) {
-            return snap.data().items;
-          }
-          return null;
-        } catch (err) {
-          console.warn('Firestore loadMistakeBank error:', err);
-          return null;
-        }
-      }
-    };
-
-    setTimeout(() => {
-      if (window.cloudSync) window.cloudSync.syncProfiles();
-    }, 300);
-  </script>
+  <!-- Custom Alert / Message Modal (Replaces alert() / confirm()) -->
+  <div id="modal-app-message" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3 text-sky-600">
+        <div id="app-msg-icon-box" class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center shrink-0">
+          <i id="app-msg-icon" class="fa-solid fa-circle-info text-lg"></i>
+        </div>
+        <h3 id="app-msg-title" class="font-heading text-lg font-bold text-slate-800">แจ้งเตือน</h3>
+      </div>
+      <p id="app-msg-body" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div id="app-msg-actions" class="flex justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
 
   <!-- ==================== JAVASCRIPT DATA & APP LOGIC ==================== -->
   <script>
+    // ==================== DARK / LIGHT THEME LOGIC ====================
+    const THEME_STORAGE_KEY = 'renal_exam_theme_v1';
+
+    function updateThemeToggleUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('theme-toggle-icon');
+      const label = document.getElementById('theme-toggle-label');
+      if (icon) {
+        icon.className = isDark
+          ? 'fa-solid fa-sun text-amber-400'
+          : 'fa-solid fa-moon text-indigo-500';
+      }
+      if (label) {
+        label.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isCurrentlyDark = htmlEl.classList.contains('dark');
+      if (isCurrentlyDark) {
+        htmlEl.classList.remove('dark');
+        localStorage.setItem(THEME_STORAGE_KEY, 'light');
+      } else {
+        htmlEl.classList.add('dark');
+        localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+      }
+      updateThemeToggleUI();
+    }
+
+    // ==================== CUSTOM MESSAGE / CONFIRM DIALOG ====================
+    function showAppMessage(title, message, onConfirm = null, isDanger = false) {
+      const modal = document.getElementById('modal-app-message');
+      const titleEl = document.getElementById('app-msg-title');
+      const bodyEl = document.getElementById('app-msg-body');
+      const actionsEl = document.getElementById('app-msg-actions');
+      const iconBox = document.getElementById('app-msg-icon-box');
+      const icon = document.getElementById('app-msg-icon');
+
+      titleEl.textContent = title;
+      bodyEl.textContent = message;
+
+      if (isDanger) {
+        iconBox.className = 'w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0';
+        icon.className = 'fa-solid fa-triangle-exclamation text-lg';
+      } else {
+        iconBox.className = 'w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center shrink-0';
+        icon.className = 'fa-solid fa-circle-info text-lg';
+      }
+
+      if (onConfirm) {
+        actionsEl.innerHTML = `
+          <button type="button" onclick="closeAppMessage()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold cursor-pointer">ยกเลิก</button>
+          <button type="button" id="btn-app-msg-ok" class="px-5 py-2 rounded-xl ${isDanger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-sky-600 hover:bg-sky-700'} text-white text-sm font-semibold cursor-pointer">ยืนยัน</button>
+        `;
+        document.getElementById('btn-app-msg-ok').onclick = () => {
+          closeAppMessage();
+          onConfirm();
+        };
+      } else {
+        actionsEl.innerHTML = `
+          <button type="button" onclick="closeAppMessage()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer">ตกลง</button>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAppMessage() {
+      const modal = document.getElementById('modal-app-message');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== EXAM DATA & CATEGORIES ====================
     const EXAM_CATEGORIES = {
       1: [
         { id: 's1_c1', name: '1. นโยบายสุขภาพและระบบบริการโรคไต', questions: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], studyGuide: 'ทบทวนนโยบายสิทธิประโยชน์ผู้ป่วยไตวายเรื้อรัง สปสช. (นโยบายไตฟรี 1 ก.พ. 2565 และแนวทางปี 2568), Shared Decision Making, PD First และ CKD Clinic' },
@@ -1194,10 +1326,12 @@
         { no: 5, q: "ข้อใดเป็นแนวทางปฏิบัติหลักขององค์การอนามัยโลก (WHO) ในการจัดการผู้ป่วยโรคไตเรื้อรังระดับโลก", options: ["ส่งเสริมการใช้ยาใหม่ราคาแพงให้มีประสิทธิภาพสูงสุด", "ให้เงินสนับสนุนการปลูกถ่ายไตแก่ทุกประเทศอย่างเท่าเทียม", "ขยายศูนย์ฟอกเลือดด้วยเครื่องไตเทียมในประเทศกำลังพัฒนาเป็นหลัก", "เน้นการตรวจคัดกรองและป้องกันโรคในประชากรกลุ่มเสี่ยงตั้งแต่ระยะเริ่มต้น"], ans: 4, exp: "WHO เน้นการป้องกันระดับปฐมภูมิและทุติยภูมิ โดยตรวจคัดกรองและควบคุมปัจจัยเสี่ยงในประชากรกลุ่มเสี่ยงตั้งแต่ระยะเริ่มต้น" }
       ],
       2: [
-        { no: 1, q: "การกำหนดปริมาณโปรตีนในอาหารสำหรับผู้ป่วยโรคไตเรื้อรังระยะที่ 3–5 ที่ยังไม่ได้รับการบำบัดทดแทนไต ควรแนะนำให้รับประทานโปรตีนวันละเท่าใด", options: ["0.6–0.8 กรัม/กิโลกรัม/วัน โดยเน้นโปรตีนคุณภาพสูง", "1.2–1.5 กรัม/กิโลกรัม/วัน เพื่อป้องกันภาวะกล้ามเนื้อลีบ", "งดรับประทานโปรตีนจากเนื้อสัตว์ทุกชนิดอย่างเด็ดขาด", "2.0 กรัม/กิโลกรัม/วัน เท่ากับผู้ป่วยที่ฟอกเลือดด้วยเครื่องไตเทียม"], ans: 1, exp: "ตามแนวทาง KDIGO ผู้ป่วย CKD ระยะที่ 3–5 ที่ยังไม่ได้ล้างไต ควรจำกัดโปรตีนอยู่ที่ 0.6–0.8 g/kg/day โดยเน้นโปรตีนคุณภาพสูง" }
+        { no: 1, q: "การกำหนดปริมาณโปรตีนในอาหารสำหรับผู้ป่วยโรคไตเรื้อรังระยะที่ 3–5 ที่ยังไม่ได้รับการบำบัดทดแทนไต ควรแนะนำให้รับประทานโปรตีนวันละเท่าใด", options: ["0.6–0.8 กรัม/กิโลกรัม/วัน โดยเน้นโปรตีนคุณภาพสูง", "1.2–1.5 กรัม/กิโลกรัม/วัน เพื่อป้องกันภาวะกล้ามเนื้อลีบ", "งดรับประทานโปรตีนจากเนื้อสัตว์ทุกชนิดอย่างเด็ดขาด", "2.0 กรัม/กิโลกรัม/วัน เท่ากับผู้ป่วยที่ฟอกเลือดด้วยเครื่องไตเทียม"], ans: 1, exp: "ตามแนวทาง KDIGO ผู้ป่วย CKD ระยะที่ 3–5 ที่ยังไม่ได้ล้างไต ควรจำกัดโปรตีนอยู่ที่ 0.6–0.8 g/kg/day โดยเน้นโปรตีนคุณภาพสูง" },
+        { no: 2, q: "ตามเกณฑ์ KDIGO การวินิจฉัยภาวะไตวายเฉียบพลัน (Acute Kidney Injury: AKI) ข้อใดถูกต้องที่สุด", options: ["Serum Creatinine เพิ่มขึ้น ≥ 0.3 mg/dL ภายใน 48 ชั่วโมง", "Serum Creatinine เพิ่มขึ้น ≥ 1.1 เท่าจากค่าพื้นฐานภายใน 1 เดือน", "ปริมาณปัสสาวะน้อยกว่า 1.0 mL/kg/hr ติดต่อกันนาน 3 ชั่วโมง", "ค่า eGFR ลดลงต่ำกว่า 60 mL/min/1.73 m² นานเกิน 3 เดือน"], ans: 1, exp: "เกณฑ์วินิจฉัย AKI ของ KDIGO คือ SCr เพิ่มขึ้น ≥ 0.3 mg/dL ภายใน 48 ชม. หรือเพิ่มขึ้น ≥ 1.5 เท่าภายใน 7 วัน หรือ Urine output < 0.5 mL/kg/hr นาน ≥ 6 ชม." }
       ],
       3: [
-        { no: 1, q: "ตามสิทธิประโยชน์การบำบัดทดแทนไตในระบบหลักประกันสุขภาพแห่งชาติ (บัตรทอง) ปัจจุบัน หากผู้ป่วยไตวายเรื้อรังระยะสุดท้ายเลือกวิธีการฟอกเลือดด้วยเครื่องไตเทียม (HD) ร่วมกับแพทย์ แต่ไม่ปฏิบัติตามคำแนะนำการควบคุมน้ำและอาหารจนเกิดภาวะแทรกซ้อนบ่อยครั้ง หน่วยบริการควรดำเนินการอย่างไร", options: ["ตัดสิทธิการฟอกเลือดฟรีทันทีและบังคับให้เปลี่ยนไปล้างไตทางช่องท้อง", "จัดกระบวนการให้คำปรึกษาเสริมพลัง (Empowerment) และปรับแผนการดูแลร่วมกับทีมสหสาขาวิชาชีพและครอบครัว", "เรียกเก็บค่าบริการฟอกเลือดเต็มจำนวนเพื่อเป็นการลงโทษทางพฤติกรรม", "ส่งตัวผู้ป่วยกลับไปดูแลแบบประคับประคองที่บ้านโดยงดการฟอกเลือด"], ans: 2, exp: "สิทธิการรักษาพยาบาลเป็นสิทธิขั้นพื้นฐาน แนวทางที่ถูกต้องคือการให้คำปรึกษาเสริมพลัง (Empowerment) ค้นหาอุปสรรค และปรับแผนการดูแลร่วมกับทีมสหสาขาวิชาชีพและครอบครัว" }
+        { no: 1, q: "ตามสิทธิประโยชน์การบำบัดทดแทนไตในระบบหลักประกันสุขภาพแห่งชาติ (บัตรทอง) ปัจจุบัน หากผู้ป่วยไตวายเรื้อรังระยะสุดท้ายเลือกวิธีการฟอกเลือดด้วยเครื่องไตเทียม (HD) ร่วมกับแพทย์ แต่ไม่ปฏิบัติตามคำแนะนำการควบคุมน้ำและอาหารจนเกิดภาวะแทรกซ้อนบ่อยครั้ง หน่วยบริการควรดำเนินการอย่างไร", options: ["ตัดสิทธิการฟอกเลือดฟรีทันทีและบังคับให้เปลี่ยนไปล้างไตทางช่องท้อง", "จัดกระบวนการให้คำปรึกษาเสริมพลัง (Empowerment) และปรับแผนการดูแลร่วมกับทีมสหสาขาวิชาชีพและครอบครัว", "เรียกเก็บค่าบริการฟอกเลือดเต็มจำนวนเพื่อเป็นการลงโทษทางพฤติกรรม", "ส่งตัวผู้ป่วยกลับไปดูแลแบบประคับประคองที่บ้านโดยงดการฟอกเลือด"], ans: 2, exp: "สิทธิการรักษาพยาบาลเป็นสิทธิขั้นพื้นฐาน แนวทางที่ถูกต้องคือการให้คำปรึกษาเสริมพลัง (Empowerment) ค้นหาอุปสรรค และปรับแผนการดูแลร่วมกับทีมสหสาขาวิชาชีพและครอบครัว" },
+        { no: 2, q: "ผู้ป่วยฟอกเลือดด้วยเครื่องไตเทียมมีน้ำหนักตัวก่อนฟอก 64.5 กิโลกรัม น้ำหนักแห้ง (Dry weight) 62.0 กิโลกรัม และคาดว่าจะได้รับสารน้ำล้างสายและยาฉีดระหว่างฟอกรวม 300 มิลลิลิตร เป้าหมายการดึงน้ำ (UF Goal) ในรอบนี้ควรตั้งไว้เท่าใด", options: ["2,200 มิลลิลิตร", "2,500 มิลลิลิตร", "2,800 มิลลิลิตร", "3,100 มิลลิลิตร"], ans: 3, exp: "สูตร UF Goal = [(น้ำหนักก่อนฟอก − Dry Weight) × 1,000] + สารน้ำที่ให้ระหว่างฟอก = [(64.5 − 62.0) × 1,000] + 300 = 2,500 + 300 = 2,800 mL" }
       ]
     };
 
@@ -1286,15 +1420,6 @@
       localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(list));
     }
 
-    window.getLocalProfiles = () => loadProfiles();
-    window.applyCloudProfiles = (mergedList) => {
-      saveProfilesToLocal(mergedList);
-      if (document.getElementById('screen-profiles') && !document.getElementById('screen-profiles').classList.contains('hidden')) {
-        renderProfilesGate();
-      }
-      updateHeaderProfilePill();
-    };
-
     function getActiveProfile() {
       if (!activeProfileId) return null;
       return profilesCache.find(p => p.id === activeProfileId) || null;
@@ -1324,7 +1449,6 @@
     function saveMistakeBank(list) {
       if (!activeProfileId) return;
       localStorage.setItem(getMistakesKey(activeProfileId), JSON.stringify(list));
-      if (window.cloudSync) window.cloudSync.saveMistakeBank(activeProfileId, list);
       updateMistakeBankUI();
     }
 
@@ -1351,7 +1475,7 @@
         doneWrapper.classList.remove('hidden');
       } else {
         heading.textContent = 'ใครกำลังเข้าฝึกทำข้อสอบ?';
-        subheading.textContent = 'เลือกโปรไฟล์ของคุณเพื่อซิงก์ประวัติคะแนน จุดอ่อนรายหมวด และคลังข้อที่เคยผิดข้ามอุปกรณ์ผ่าน Firebase';
+        subheading.textContent = 'เลือกโปรไฟล์ของคุณเพื่อแยกบันทึกประวัติคะแนน จุดอ่อนรายหมวด และคลังข้อที่เคยผิด';
         manageLabel.textContent = 'จัดการโปรไฟล์';
         doneWrapper.classList.add('hidden');
       }
@@ -1416,23 +1540,12 @@
       }
     }
 
-    async function activateProfile(profileId) {
+    function activateProfile(profileId) {
       const profile = profilesCache.find(p => p.id === profileId);
       if (!profile) return;
       activeProfileId = profile.id;
       localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE, profile.id);
       isManageProfilesMode = false;
-
-      if (window.cloudSync) {
-        const cloudHistory = await window.cloudSync.loadExamHistory(profile.id);
-        if (cloudHistory && cloudHistory.length > 0) {
-          saveExamHistory(cloudHistory);
-        }
-        const cloudMistakes = await window.cloudSync.loadMistakeBank(profile.id);
-        if (cloudMistakes) {
-          localStorage.setItem(getMistakesKey(profile.id), JSON.stringify(cloudMistakes));
-        }
-      }
 
       document.getElementById('screen-profiles').classList.add('hidden');
       document.getElementById('main-app-header').classList.remove('hidden');
@@ -1452,17 +1565,29 @@
     }
 
     function requestSwitchProfile() {
+      const doSwitch = () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        isManageProfilesMode = false;
+        document.getElementById('main-app-header').classList.add('hidden');
+        document.getElementById('main-app-container').classList.add('hidden');
+        document.getElementById('main-app-footer').classList.add('hidden');
+        document.getElementById('screen-profiles').classList.remove('hidden');
+        renderProfilesGate();
+      };
+
       if (timerInterval) {
-        if (!confirm('คุณกำลังทำข้อสอบอยู่ หากสลับโปรไฟล์ตอนนี้คำตอบที่ยังไม่ส่งจะไม่ถูกบันทึก ต้องการสลับโปรไฟล์หรือไม่?')) return;
-        clearInterval(timerInterval);
-        timerInterval = null;
+        showAppMessage(
+          'ยืนยันการสลับโปรไฟล์',
+          'คุณกำลังทำข้อสอบอยู่ หากสลับโปรไฟล์ตอนนี้คำตอบที่ยังไม่ส่งจะไม่ถูกบันทึก ต้องการสลับโปรไฟล์หรือไม่?',
+          doSwitch,
+          true
+        );
+      } else {
+        doSwitch();
       }
-      isManageProfilesMode = false;
-      document.getElementById('main-app-header').classList.add('hidden');
-      document.getElementById('main-app-container').classList.add('hidden');
-      document.getElementById('main-app-footer').classList.add('hidden');
-      document.getElementById('screen-profiles').classList.remove('hidden');
-      renderProfilesGate();
     }
 
     function openProfileEditorModal(profileId = null) {
@@ -1553,7 +1678,7 @@
       event.target.value = '';
     }
 
-    async function saveProfileFromEditor() {
+    function saveProfileFromEditor() {
       const nameInput = document.getElementById('input-profile-name');
       const pinInput = document.getElementById('input-profile-pin');
       const errBox = document.getElementById('profile-editor-error');
@@ -1593,35 +1718,34 @@
       }
 
       saveProfilesToLocal(list);
-      if (savedProfile && window.cloudSync) {
-        await window.cloudSync.saveProfile(savedProfile);
-      }
       closeProfileEditorModal();
       if (activeProfileId === (savedProfile && savedProfile.id)) updateHeaderProfilePill();
       renderProfilesGate();
     }
 
-    async function deleteEditingProfile() {
+    function deleteEditingProfile() {
       if (!editingProfileId) return;
       const target = profilesCache.find(p => p.id === editingProfileId);
       if (!target) return;
-      if (!confirm(`ยืนยันการลบโปรไฟล์ "${target.name}"? ข้อมูลประวัติคะแนนและคลังข้อผิดของโปรไฟล์นี้จะถูกลบออก`)) return;
 
-      const pid = target.id;
-      const filtered = profilesCache.filter(p => p.id !== pid);
-      saveProfilesToLocal(filtered);
-      localStorage.removeItem(getHistoryKey(pid));
-      localStorage.removeItem(getMistakesKey(pid));
-      if (window.cloudSync) {
-        await window.cloudSync.deleteProfile(pid);
-        await window.cloudSync.clearExamHistory(pid);
-      }
-      if (activeProfileId === pid) {
-        activeProfileId = null;
-        localStorage.removeItem(STORAGE_KEYS.ACTIVE_PROFILE);
-      }
-      closeProfileEditorModal();
-      renderProfilesGate();
+      showAppMessage(
+        'ยืนยันการลบโปรไฟล์',
+        `ยืนยันการลบโปรไฟล์ "${target.name}"? ข้อมูลประวัติคะแนนและคลังข้อผิดของโปรไฟล์นี้จะถูกลบออก`,
+        () => {
+          const pid = target.id;
+          const filtered = profilesCache.filter(p => p.id !== pid);
+          saveProfilesToLocal(filtered);
+          localStorage.removeItem(getHistoryKey(pid));
+          localStorage.removeItem(getMistakesKey(pid));
+          if (activeProfileId === pid) {
+            activeProfileId = null;
+            localStorage.removeItem(STORAGE_KEYS.ACTIVE_PROFILE);
+          }
+          closeProfileEditorModal();
+          renderProfilesGate();
+        },
+        true
+      );
     }
 
     function openPinVerifyModal(profile) {
@@ -1778,9 +1902,15 @@
     }
 
     function clearMistakeBank() {
-      if (!confirm('ต้องการล้างรายการข้อสอบที่เคยผิดทั้งหมดใช่หรือไม่?')) return;
-      saveMistakeBank([]);
-      openMistakeBankModal();
+      showAppMessage(
+        'ยืนยันการล้างคลังข้อผิด',
+        'ต้องการล้างรายการข้อสอบที่เคยผิดทั้งหมดใช่หรือไม่?',
+        () => {
+          saveMistakeBank([]);
+          openMistakeBankModal();
+        },
+        true
+      );
     }
 
     function startMistakeDrill() {
@@ -1889,8 +2019,9 @@
           updateSmartPacingStatus();
           if (timerSeconds <= 0) {
             clearInterval(timerInterval);
-            alert('หมดเวลาทำข้อสอบแล้ว! ระบบจะส่งข้อสอบและประเมินผลคะแนนให้อัตโนมัติ');
-            finalizeExam();
+            showAppMessage('หมดเวลาทำข้อสอบ', 'หมดเวลาทำข้อสอบแล้ว! ระบบจะส่งข้อสอบและประเมินผลคะแนนให้อัตโนมัติ', () => {
+              finalizeExam();
+            });
           }
         }, 1000);
       } else {
@@ -2228,7 +2359,7 @@
           btnClass = 'bg-amber-100 text-amber-900 border-amber-300 font-semibold';
         }
 
-        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-slate-900 scale-105' : '';
+        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-sky-400 scale-105' : '';
         const flagDot = isFlagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-purple-600 ring-2 ring-white"></span>` : '';
 
         return `<button type="button" onclick="jumpToQuestion(${idx})" class="relative h-9 rounded-lg border text-xs flex items-center justify-center transition cursor-pointer ${btnClass} ${ringClass}">${idx + 1}${flagDot}</button>`;
@@ -2254,7 +2385,7 @@
       modal.classList.remove('flex');
     }
 
-    async function finalizeExam() {
+    function finalizeExam() {
       closeConfirmSubmitModal();
       if (timerInterval) clearInterval(timerInterval);
 
@@ -2292,7 +2423,7 @@
         const cats = EXAM_CATEGORIES[srcSet] || [];
         const cat = cats.find(c => c.questions.includes(origNo));
         if (cat) {
-          const key = isMistakeDrillMode ? cat.id : cat.id;
+          const key = cat.id;
           if (!catStats[key]) {
             catStats[key] = { id: cat.id, name: cat.name, studyGuide: cat.studyGuide, total: 0, correct: 0 };
           }
@@ -2335,10 +2466,6 @@
       const historyList = getExamHistory();
       historyList.unshift(historyRecord);
       saveExamHistory(historyList.slice(0, 30));
-
-      if (activeProfileId && window.cloudSync) {
-        await window.cloudSync.saveExamHistory(activeProfileId, historyRecord);
-      }
 
       renderResultScreen(lastResultData);
     }
@@ -2576,14 +2703,17 @@
       modal.classList.remove('flex');
     }
 
-    async function clearExamHistory() {
-      if (!confirm('ต้องการลบประวัติการทำข้อสอบทั้งหมดของโปรไฟล์นี้ใช่หรือไม่?')) return;
-      saveExamHistory([]);
-      if (activeProfileId && window.cloudSync) {
-        await window.cloudSync.clearExamHistory(activeProfileId);
-      }
-      updateBestScoreBadges();
-      openHistoryModal();
+    function clearExamHistory() {
+      showAppMessage(
+        'ยืนยันการล้างประวัติ',
+        'ต้องการลบประวัติการทำข้อสอบทั้งหมดของโปรไฟล์นี้ใช่หรือไม่?',
+        () => {
+          saveExamHistory([]);
+          updateBestScoreBadges();
+          openHistoryModal();
+        },
+        true
+      );
     }
 
     function openFormulaModal() {
@@ -2612,6 +2742,7 @@
     }
 
     (function initApp() {
+      updateThemeToggleUI();
       profilesCache = loadProfiles();
       if (profilesCache.length === 0) {
         const defaultProfile = {
